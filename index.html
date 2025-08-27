@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hoja de Vida | Plantilla Profesional</title>
+  <meta name="description" content="Plantilla moderna para hoja de vida en HTML + CSS + JS, optimizada para imprimir/guardar en PDF (A4)." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --text: #0f172a;
+      --muted: #5b6b83;
+      --line: #e6e9f0;
+      --accent: #2563eb;   
+      --accent-2: #22c55e; 
+      --radius: 16px;
+      --shadow: 0 8px 26px rgba(15, 23, 42, .08);
+    }
+    .dark{
+      --bg: #0b1220; --panel:#131b2a; --text:#e6eefc; --muted:#98a6bf; --line:#20283a;
+      --shadow: 0 12px 30px rgba(0,0,0,.34);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:var(--bg); color:var(--text);
+      font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans";
+      line-height:1.55;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    .container{ width:min(1060px, 92vw); margin:24px auto 80px }
+
+    header.hero{
+      background:var(--panel); border:1px solid var(--line); border-radius:24px; box-shadow:var(--shadow);
+      padding:clamp(18px, 3.6vw, 36px); display:grid; gap:22px; align-items:center;
+      grid-template-columns: 120px 1fr auto;
+    }
+    
+    .avatar{
+  width:96px;
+  height:96px;
+  border-radius:50%;
+  overflow:hidden;          
+  border:1px solid var(--line);
+}
+
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;         
+  display:block;
+}
+
+    h1{margin:0; font-size:clamp(24px,3.2vw,36px); letter-spacing:.2px}
+    .subtitle{color:var(--muted); font-weight:500; margin-top:6px}
+    .actions{display:flex; gap:10px; flex-wrap:wrap}
+    .btn{appearance:none; border:1px solid var(--line); background:var(--panel); color:var(--text); padding:10px 14px; border-radius:12px; cursor:pointer}
+    .btn.primary{ background:linear-gradient(135deg, #60a5fa, #22d3ee); color:#06243b; border:none }
+
+    .grid{ display:grid; gap:22px; margin-top:26px; grid-template-columns: 1.15fr .85fr; }
+    @media (max-width: 880px){ .grid{ grid-template-columns: 1fr; } header.hero{ grid-template-columns: 90px 1fr; } }
+
+    .card{
+      background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+      padding:28px; box-shadow:var(--shadow); margin-bottom:10px;
+    }
+    .card h2{ margin:0 0 14px; font-size:clamp(18px, 2.4vw, 22px) }
+    .muted{ color:var(--muted) }
+
+    .list{ list-style:none; margin:0; padding:0; display:grid; gap:12px }
+    .list li{ position:relative; padding-left:22px }
+    .list li::before{ content:""; width:9px; height:9px; border-radius:50%; position:absolute; left:0; top:.6em; background:linear-gradient(135deg, #60a5fa, #22c55e) }
+
+    .timeline{ position:relative; padding-left:26px; }
+    .timeline::before{ content:""; position:absolute; left:8px; top:0; bottom:0; width:2px; background:linear-gradient(var(--accent), transparent); opacity:.35 }
+    .item{ margin-bottom:18px }
+    .item .when{ font-weight:700; color:#2563eb }
+    .item .role{ font-weight:700 }
+    .item .org{ color:var(--muted); font-weight:600 }
+
+    .skill{ margin:12px 0 }
+    .skill .top{ display:flex; justify-content:space-between; font-weight:600 }
+    .bar{ height:12px; background:#eef2f7; border:1px solid var(--line); border-radius:999px; overflow:hidden }
+    .dark .bar{ background:rgba(255,255,255,.07) }
+    .bar > span{ display:block; height:100%; width:0; background:linear-gradient(90deg, #34d399, #60a5fa); transition:width .9s cubic-bezier(.2,.65,.2,1) }
+
+    .contact{ display:grid; grid-template-columns: 1fr 1fr; gap:12px }
+    .chip{ padding:10px 12px; border-radius:12px; background:#f8fafc; border:1px solid var(--line) }
+    .dark .chip{ background:rgba(255,255,255,.05) }
+    .chip b{ display:block }
+
+    .lang{ display:grid; gap:12px }
+    .lang .row{ display:grid; grid-template-columns: 140px 1fr; align-items:center; gap:12px }
+    .meter{ height:12px; background:#eef2f7; border-radius:999px; overflow:hidden; border:1px solid var(--line) }
+    .dark .meter{ background:rgba(255,255,255,.07) }
+    .meter > span{ display:block; height:100%; background:linear-gradient(90deg, #60a5fa, #34d399); width:0; transition: width .9s cubic-bezier(.2,.65,.2,1) }
+
+    footer{ color:var(--muted); text-align:center; margin-top:24px; font-size:.92rem }
+
+    @page{ size: A4; margin: 16mm 14mm; }
+    @media print{
+  :root{ color-scheme: light; }
+  body{ background:#ffffff !important; color:#000000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .container{ width: auto; margin:0 }
+  a{ color:#000 !important; text-decoration:none }
+  header.hero, .card{ background:#ffffff !important; box-shadow:none !important; border:1px solid #d9d9d9 !important; }
+  .avatar{ background:#ffffff !important; color:#000 !important; border:1px solid #d9d9d9 !important; }
+  .list li::before{ background:#000 !important; }
+  .timeline::before{ background:#cfcfcf !important; opacity:1 !important; }
+  .item .when, .item .role, .item .org{ color:#000 !important; }
+
+  .bar, .meter{ background:#ffffff !important; border:1px solid #c9c9c9 !important; }
+  .bar > span, .meter > span{ 
+    display:block !important;
+    background:#999 !important;
+  }
+
+  .btn, .actions, .no-print{ display:none !important }
+  header.hero, .card, .item, .timeline{ break-inside: avoid; page-break-inside: avoid }
+  h2, h3{ break-after: avoid }
+}
+@media (max-width: 1100px){
+.grid{ grid-template-columns: 1fr; }
+.actions{ justify-content:flex-start }
+}
+@media (max-width: 760px){
+header.hero{ grid-template-columns: 80px 1fr; }
+.avatar{ width:72px; height:72px; font-size:22px }
+.card{ padding:20px }
+.contact{ grid-template-columns: 1fr }
+.actions .btn{ flex:1 1 100% }
+.lang .row{ grid-template-columns: 1fr; }
+}
+@media (max-width: 420px){
+h1{ font-size:22px }
+.subtitle{ font-size:.92rem }
+.skill .top{ font-size:.95rem }
+.list{ gap:10px }
+.grid{ gap:16px }
+}
+.actions{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+.btn{appearance:none; border:1px solid var(--line); background:var(--panel); color:var(--text); padding:10px 14px; border-radius:12px; cursor:pointer}
+.btn.primary{ background:linear-gradient(135deg, #60a5fa, #22d3ee); color:#06243b; border:none }
+
+
+@media (max-width: 760px){
+header.hero{ grid-template-columns: 80px 1fr; }
+.avatar{ width:72px; height:72px; font-size:22px }
+.card{ padding:20px }
+.contact{ grid-template-columns: 1fr }
+.actions{ justify-content:center; gap:10px; width:100% }
+.actions .btn{ flex:0 0 auto; min-width:130px; text-align:center }
+}
+@media (max-width: 760px){
+  header.hero{ grid-template-columns: 80px 1fr; }   
+  header.hero .actions{
+    grid-column: 1 / -1;       
+    justify-content: center;   
+    gap: 10px;
+    width: 100%;
+  }
+  header.hero .actions .btn{
+    flex: 0 0 auto;
+    min-width: 130px;
+    text-align: center;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero" role="banner">
+      <div class="avatar" aria-label="Foto">
+  <img src="foto1.jpg" alt="Foto de Andres Sebastian Soto Astete">
+</div>
+
+      <div>
+        <h1>Andres Sebastian Soto Astete</h1>
+        <div class="subtitle">Desarrollador de Software · Ingeniería de Sistemas informaticos · Sucre, BO</div>
+      </div>
+      <div class="actions no-print">
+        <button class="btn primary" id="btnImprimir" title="Imprimir o guardar en PDF">Imprimir / PDF</button>
+        <button class="btn" id="btnTema" title="Modo claro/oscuro">Cambiar tema</button>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="Contenido principal">
+      <div class="col-left">
+        <article class="card" id="objetivo">
+  <h2>Objetivo profesional y/o Resumen</h2>
+  <p>
+    Estudiante de 4.º semestre de <b>Ingeniería de Sistemas Informáticos</b> en la Universidad del Valle (UNIVALLE), con sólidos conocimientos en 
+    <b>desarrollo web</b>, <b>bases de datos</b> y <b>programación orientada a objetos</b>. He participado en proyectos académicos y freelance 
+    como el desarrollo de una <b>tienda de videojuegos</b> y el sistema de paquetería <b>SucreExpress</b>.  
+    Mi objetivo es continuar fortaleciendo mis habilidades técnicas en <b>desarrollo de software</b> y <b>soluciones en la nube</b>, 
+    aportando con entusiasmo, creatividad y capacidad de aprendizaje en entornos profesionales y colaborativos.
+  </p>
+</article>
+
+
+        <article class="card" id="experiencia">
+  <h2>Experiencia laboral</h2>
+  <div class="timeline">
+    
+    <div class="item">
+      <div class="when">Agosto 2024 – Diciembre 2024</div>
+      <div class="role">Desarrollador Web Freelance</div>
+      <div class="org">Proyecto propio · Tienda De videojuegos</div>
+      <ul class="list">
+        <li>Diseñé y desarrollé una <b>tienda de videojuegos</b> con HTML, CSS y JavaScript.</li>
+        <li>Implementé catálogo dinámico, carrito de compras y registro de usuarios.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="when">Febrero 2025 – Julio 2025</div>
+      <div class="role">Desarrollador en equipo (Proyecto Académico)</div>
+      <div class="org">Sistema de Paquetería <b>SucreExpress</b> · UNIVALLE</div>
+      <ul class="list">
+        <li>Colaboré en el diseño y desarrollo de un sistema de paquetería con módulos de registro y seguimiento de envíos.</li>
+        <li>Me enfoqué en la <b>aplicacion movil</b> y el módulo de tracking de paquetes, garantizando integridad y escalabilidad.</li>
+      </ul>
+    </div>
+
+  </div>
+</article>
+
+
+        <article class="card" id="educacion">
+  <h2>Educación</h2>
+  <div class="timeline">
+    <div class="item">
+      <div class="when">2024 – Actual</div>
+      <div class="role">Ingeniería de Sistemas Informáticos (4.º semestre)</div>
+      <div class="org">Universidad del Valle (UNIVALLE) · Sucre</div>
+      <ul class="list">
+        <li>Formación en programación, bases de datos, redes y desarrollo de software.</li>
+        <li>Proyectos académicos: <b>Tienda de videojuegos</b> , <b>Sistema de paquetería SucreExpress</b> ,<b>Etc</b>.</li>
+      </ul>
+    </div>
+    
+  </div>
+</article>
+
+
+        <article class="card" id="referencias">
+          <h2>Referencias</h2>
+          <ul class="list">
+            <li>Aún no cuento con referencias laborales formales, ya que no he trabajado bajo contrato.</li>
+    <li>Disponibles a futuro en la medida que desarrolle más experiencia profesional.</li>
+          </ul>
+        </article>
+      </div>
+
+      <aside class="col-right">
+        <article class="card" id="personal">
+          <h2>Información personal</h2>
+          <div class="contact">
+            <div class="chip"><b>Nombre</b>Andres Sebastian Soto Astete</div>
+            <div class="chip"><b>Ciudad</b>Sucre, Bolivia</div>
+            <div class="chip"><b>Teléfono</b>(+591) 73469772</div>
+            <div class="chip"><b>Correo</b>sebastiansotoastete1407@gmail.com</div>
+          </div>
+        </article>
+
+        <article class="card" id="habilidades">
+          <h2>Habilidades</h2>
+          <div class="skill" data-skill="90">
+            <div class="top"><span>JavaScript / TypeScript</span><span>90%</span></div>
+            <div class="bar"><span></span></div>
+          </div>
+
+          <div class="skill" data-skill="100">
+            <div class="top"><span>PHP</span><span>100%</span></div>
+            <div class="bar"><span></span></div>
+          </div>
+
+          <div class="skill" data-skill="100">
+            <div class="top"><span>HTML/CSS</span><span>100%</span></div>
+            <div class="bar"><span></span></div>
+          </div>
+          <div class="skill" data-skill="90">
+            <div class="top"><span>C#</span><span>90%</span></div>
+            <div class="bar"><span></span></div>
+          </div>
+
+          <div class="skill" data-skill="90">
+            <div class="top"><span>Android Studio</span><span>90%</span></div>
+            <div class="bar"><span></span></div>
+          </div>
+
+          <div class="skill" data-skill="30">
+            <div class="top"><span>Unity</span><span>30%</span></div>
+            <div class="bar"><span></span></div>
+          </div>
+          <div class="skill" data-skill="80">
+            <div class="top"><span>C++</span><span>80%</span></div>
+            <div class="bar"><span></span></div>
+          </div>
+          <div class="skill" data-skill="90">
+            <div class="top"><span>Servicios en la nube</span><span>90%</span></div>
+            <div class="bar"><span></span></div>
+          </div>
+          <div class="skill" data-skill="100">
+            <div class="top"><span>Uso de Boostrap</span><span>100%</span></div>
+            <div class="bar"><span></span></div>
+          </div>
+          <div class="skill" data-skill="70">
+            <div class="top"><span>Java</span><span>70%</span></div>
+            <div class="bar"><span></span></div>
+          </div>
+        </article>
+
+        <article class="card" id="certificaciones">
+  <h2>Certificaciones y cursos</h2>
+  <ul class="list">
+    <li>Cisco Networking Academy · <b>Fundamentos de IA con IBM SkillsBuild</b> · 2024</li>
+    <li>Cisco Networking Academy · <b>Fundamentos de Python 1</b> · 2024</li>
+    <li>Cisco Networking Academy · <b>Introducción a la Ciberseguridad</b> · 2024</li>
+    <li>Oracle Academy · <b>Java Foundations</b> · 2022</li>
+    <li>Oracle Academy · <b>Introducción a Oracle APEX / Data Modeler</b> · 2024</li>
+    <li>Oracle Academy · <b>OCI – Multi-factor Authentication</b> · 2024</li>
+    <li>Oracle Academy · <b>SQL Developer Data Modeler</b> · 2024</li>
+    <li><b>Alice 3</b> · 2024</li>
+    <li><b>Greenfoot</b> · 2024</li>
+    <li><b>Java JDK / NetBeans</b> · 2024</li>
+    <li><b>Java IDE Eclipse</b> · 2024</li>
+  </ul>
+</article>
+
+
+        <article class="card" id="idiomas">
+  <h2>Idiomas</h2>
+  <ul class="list">
+    <li><b>Español:</b> Dominio profesional (nativo)</li>
+    <li><b>Inglés:</b> Nivel A2 — comprensión básica, lectura sencilla y conversación elemental</li>
+  </ul>
+</article>
+
+
+    
+  </div>
+
+  <script>
+    document.querySelectorAll('.skill').forEach(s => {
+      const pct = Math.max(0, Math.min(100, +s.dataset.skill || 0));
+      const bar = s.querySelector('.bar > span');
+      requestAnimationFrame(() => bar.style.width = pct + '%');
+    });
+    document.querySelectorAll('.lang .row').forEach(r => {
+      const pct = Math.max(0, Math.min(100, +r.dataset.level || 0));
+      const bar = r.querySelector('.meter > span');
+      requestAnimationFrame(() => bar.style.width = pct + '%');
+    });
+    const btnTema = document.getElementById('btnTema');
+    if(btnTema) btnTema.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+    });
+    const btnImprimir = document.getElementById('btnImprimir');
+    if(btnImprimir) btnImprimir.addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
